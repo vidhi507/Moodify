@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodify | Music for Every Mood</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">Moodify<span>.</span></h1>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#moods">Explore Moods</a></li>
+                <li><a href="#recommendations">Discover Music</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Homepage Section -->
+    <main>
+
+        <section class="hero" id="home">
+            <p class="subtitle">YOUR MOOD, YOUR MUSIC</p>
+
+            <h2>Feel it. <span>Play it.</span></h2>
+
+            <p class="hero-description">
+                Every mood deserves a soundtrack.
+                Discover music that matches how you feel.
+            </p>
+
+            <a href="#moods" class="explore-button">
+                Explore Your Mood
+            </a>
+        </section>
+
+        <!-- Mood Selection Section -->
+        <section class="mood-section" id="moods">
+
+            <p class="subtitle">LET THE MUSIC FIND YOU</p>
+
+            <h2>How are you feeling today?</h2>
+
+            <p class="section-description">
+                Choose your mood and let us find your perfect soundtrack.
+            </p>
+
+            <div class="mood-container">
+
+                <button class="mood-card" data-mood="Happy">
+                    <span class="mood-emoji">😊</span>
+                    <h3>Happy</h3>
+                    <p>For your brightest moments</p>
+                </button>
+
+                <button class="mood-card" data-mood="Sad">
+                    <span class="mood-emoji">🌧️</span>
+                    <h3>Sad</h3>
+                    <p>For when you need comfort</p>
+                </button>
+
+                <button class="mood-card" data-mood="Angry">
+                    <span class="mood-emoji">😤</span>
+                    <h3>Angry</h3>
+                    <p>Let it all out</p>
+                </button>
+
+                <button class="mood-card" data-mood="Relaxed">
+                    <span class="mood-emoji">🌿</span>
+                    <h3>Relaxed</h3>
+                    <p>Slow down and unwind</p>
+                </button>
+
+                <button class="mood-card" data-mood="Romantic">
+                    <span class="mood-emoji">❤️</span>
+                    <h3>Romantic</h3>
+                    <p>For moments of love</p>
+                </button>
+
+                <button class="mood-card" data-mood="Motivated">
+                    <span class="mood-emoji">🔥</span>
+                    <h3>Motivated</h3>
+                    <p>For chasing your dreams</p>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section class="recommendation-section" id="recommendations">
+            <h2>Your music will appear here</h2>
+            <p>Select a mood above to discover music recommendations.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Moodify. Made for every mood.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

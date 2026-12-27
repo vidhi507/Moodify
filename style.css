@@ -1,0 +1,201 @@
+
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #100d1c;
+    color: white;
+}
+
+/* Navigation Bar */
+header {
+    background-color: #171226;
+    padding: 20px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    color: white;
+}
+
+.logo span {
+    color: #b58aff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #d5cce5;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #b58aff;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.subtitle {
+    color: #b58aff;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.hero h2 {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.hero h2 span {
+    color: #b58aff;
+}
+
+.hero-description {
+    color: #c0b8ce;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.explore-button {
+    display: inline-block;
+    background-color: #a879ef;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.explore-button:hover {
+    background-color: #8755d3;
+    transform: translateY(-3px);
+}
+
+/* Mood Section */
+.mood-section {
+    text-align: center;
+    padding: 70px 8%;
+}
+
+.mood-section h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #bdb4ca;
+    margin-bottom: 40px;
+}
+
+.mood-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.mood-card {
+    background-color: #211a34;
+    color: white;
+    border: 1px solid #392d50;
+    border-radius: 15px;
+    padding: 30px 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mood-card:hover {
+    transform: translateY(-7px);
+    border-color: #b58aff;
+    background-color: #302246;
+}
+
+.mood-emoji {
+    font-size: 40px;
+}
+
+.mood-card h3 {
+    margin: 15px 0 10px;
+    font-size: 22px;
+}
+
+.mood-card p {
+    color: #bdb4ca;
+    font-size: 14px;
+}
+
+/* Recommendations */
+.recommendation-section {
+    text-align: center;
+    padding: 70px 20px;
+    background-color: #171226;
+}
+
+.recommendation-section h2 {
+    margin-bottom: 15px;
+}
+
+.recommendation-section p {
+    color: #bdb4ca;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa0b8;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h2 {
+        font-size: 45px;
+    }
+
+    .mood-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .mood-container {
+        grid-template-columns: 1fr;
+    }
+}
