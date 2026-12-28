@@ -89,6 +89,8 @@ const songs = [
     }
 ];
 
+// Store favourite songs
+let favourites = JSON.parse(localStorage.getItem("favourites")) || [];
 
 // Get website elements
 const moodCards = document.querySelectorAll(".mood-card");
@@ -126,6 +128,10 @@ function showRecommendations(mood) {
 
                     <button class="play-button" onclick="playSongByIndex(${songs.indexOf(song)})">
                         ▶ Play
+                    </button>
+
+                    <button class="favourite-button" onclick="toggleFavourite(${songs.indexOf(song)}); this.classList.toggle('active')">
+                        ♡
                     </button>
 
                     <p>${song.artist}</p>
@@ -229,6 +235,10 @@ function searchSongs() {
                 ▶ Play
             </button>
 
+            <button class="favourite-button" onclick="toggleFavourite(${songs.indexOf(song)}); this.classList.toggle('active')">
+                ♡
+            </button>
+
             <p>${song.artist}</p>
 
             <span>${song.mood}</span>
@@ -247,4 +257,64 @@ document.getElementById("searchInput").addEventListener("keydown", function(even
     if (event.key === "Enter") {
         searchSongs();
     }
+});
+
+function toggleFavourite(index) {
+    const song = songs[index];
+
+    const alreadyFavourite = favourites.some(
+        favourite => favourite.title === song.title
+    );
+
+    if (alreadyFavourite) {
+        favourites = favourites.filter(
+            favourite => favourite.title !== song.title
+        );
+    } else {
+        favourites.push(song);
+    }
+
+    localStorage.setItem("favourites", JSON.stringify(favourites));
+}
+
+//Display favourite songs
+function showFavourites() {
+    const recommendationSection = document.querySelector(".recommendation-section");
+
+    if (favourites.length === 0) {
+        recommendationSection.innerHTML = `
+            <h2>Your Favourites ❤️</h2>
+            <p>You haven't added any favourite songs yet.</p>
+        `;
+        return;
+    }
+
+    recommendationSection.innerHTML = `
+        <h2>Your Favourite Songs ❤️</h2>
+        <p>All the songs you've saved in one place.</p>
+
+        <div class="song-container">
+            ${favourites.map(song => `
+                <div class="song-card">
+                    <div class="song-emoji">${song.emoji}</div>
+                    <h3>${song.title}</h3>
+                    <button class="play-button"
+                        onclick="playSongByIndex(${songs.indexOf(song)})">
+                        ▶ Play
+                    </button>
+                    <p>${song.artist}</p>
+                    <span>${song.mood}</span>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    recommendationSection.scrollIntoView({
+    behavior: "smooth"
+    });
+}
+
+document.getElementById("favouritesLink").addEventListener("click", function(event) {
+    event.preventDefault();
+    showFavourites();
 });

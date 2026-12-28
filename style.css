@@ -329,3 +329,42 @@ footer {
     cursor: pointer;
     font-size: 16px;
 }
+
+/* Favourite Heart Button */
+
+.song-card {
+    position: relative;
+}
+
+.favourite-button {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    color: #b58aff;
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.favourite-button:hover {
+    color: #ff6b9d;
+    transform: scale(1.2);
+}
+
+.favourite-button.active {
+    color: #ff6b9d;
+}
+
+.favourite-button.active::after {
+    content: "♥";
+}
+
+.favourite-button.active {
+    font-size: 0;
+}
+
+.favourite-button.active::after {
+    font-size: 28px;
+}
