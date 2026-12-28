@@ -117,16 +117,16 @@ function showRecommendations(mood) {
 
         <div class="song-container">
 
-            ${filteredSongs.map(song => `
+            ${filteredSongs.map((song, index) => `
                 <div class="song-card">
 
                     <div class="song-emoji">${song.emoji}</div>
 
                     <h3>${song.title}</h3>
-                    
-                    <button class="play-button" onclick="playSong(${JSON.stringify(song).replace(/"/g, '&quot;')})">
+
+                    <button class="play-button" onclick="playSongByIndex(${songs.indexOf(song)})">
                         ▶ Play
-                    </button>  
+                    </button>
 
                     <p>${song.artist}</p>
 
@@ -147,16 +147,39 @@ function showRecommendations(mood) {
 const audioPlayer = document.getElementById("audioPlayer");
 const playerTitle = document.getElementById("playerTitle");
 const playerArtist = document.getElementById("playerArtist");
+const pauseButton = document.getElementById("pauseButton");
 
 // Play a selected song
 function playSong(song) {
-
     audioPlayer.src = song.file;
-
     playerTitle.textContent = song.title;
     playerArtist.textContent = song.artist;
 
-    audioPlayer.play().catch(() => {
-        alert("Please add the audio file to assets/music first.");
+    audioPlayer.play().then(() => {
+        pauseButton.textContent = "⏸ Pause";
+    }).catch(error => {
+        console.error("Playback error:", error);
+        alert("Unable to play this audio file.");
     });
 }
+
+// Find and play a song using its index
+function playSongByIndex(index) {
+    playSong(songs[index]);
+}
+
+// Play and pause button
+pauseButton.addEventListener("click", () => {
+    if (audioPlayer.paused) {
+        if (!audioPlayer.src) {
+            alert("Please select a song first!");
+            return;
+        }
+
+        audioPlayer.play();
+        pauseButton.textContent = "⏸ Pause";
+    } else {
+        audioPlayer.pause();
+        pauseButton.textContent = "▶ Resume";
+    }
+});
