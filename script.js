@@ -130,7 +130,8 @@ function showRecommendations(mood) {
                         ▶ Play
                     </button>
 
-                    <button class="favourite-button" onclick="toggleFavourite(${songs.indexOf(song)}); this.classList.toggle('active')">
+                    <button class="favourite-button ${favourites.some(favourite => favourite.title === song.title) ? "active" : ""}"
+                        onclick="toggleFavourite(${songs.indexOf(song)}); this.classList.toggle('active')">
                         ♡
                     </button>
 
@@ -235,7 +236,8 @@ function searchSongs() {
                 ▶ Play
             </button>
 
-            <button class="favourite-button" onclick="toggleFavourite(${songs.indexOf(song)}); this.classList.toggle('active')">
+           <button class="favourite-button ${favourites.some(favourite => favourite.title === song.title) ? "active" : ""}"
+                onclick="toggleFavourite(${songs.indexOf(song)}); this.classList.toggle('active')">
                 ♡
             </button>
 
@@ -275,6 +277,11 @@ function toggleFavourite(index) {
     }
 
     localStorage.setItem("favourites", JSON.stringify(favourites));
+    updateFavouritesCount();
+}
+
+function updateFavouritesCount() {
+    document.getElementById("favouritesCount").textContent = favourites.length;
 }
 
 //Display favourite songs
@@ -302,6 +309,10 @@ function showFavourites() {
                         onclick="playSongByIndex(${songs.indexOf(song)})">
                         ▶ Play
                     </button>
+                    <button class="favourite-button active"
+                        onclick="toggleFavourite(${songs.indexOf(song)}); showFavourites(); updateFavouritesCount()">
+                        ♥
+                    </button>
                     <p>${song.artist}</p>
                     <span>${song.mood}</span>
                 </div>
@@ -317,4 +328,27 @@ function showFavourites() {
 document.getElementById("favouritesLink").addEventListener("click", function(event) {
     event.preventDefault();
     showFavourites();
+});
+
+updateFavouritesCount();
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const backToTopButton = document.getElementById("backToTop");
+
+    backToTopButton.addEventListener("click", function() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    window.addEventListener("scroll", function() {
+        if (window.scrollY > 300) {
+            backToTopButton.style.display = "block";
+        } else {
+            backToTopButton.style.display = "none";
+        }
+    });
+
 });

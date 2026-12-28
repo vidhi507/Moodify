@@ -368,3 +368,70 @@ footer {
 .favourite-button.active::after {
     font-size: 28px;
 }
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .song-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .song-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .navbar input {
+        width: 150px;
+    }
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    background-color: #1b152b;
+    color: #b8a9d9;
+    font-size: 14px;
+}
+
+.footer p {
+    margin: 8px 0;
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: #b58aff;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: block;
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+.back-to-top:hover {
+    background-color: #ff6b9d;
+    transform: translateY(-4px);
+}
