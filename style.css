@@ -247,3 +247,41 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Music Player */
+
+.music-player {
+    background-color: #211a34;
+    border: 1px solid #b58aff;
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 500px;
+    margin: 35px auto 0;
+}
+
+.music-player h3 {
+    margin-bottom: 10px;
+}
+
+.music-player p {
+    margin-bottom: 15px;
+}
+
+.music-player audio {
+    width: 100%;
+}
+
+.play-button {
+    background-color: #a879ef;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+.play-button:hover {
+    background-color: #8755d3;
+}

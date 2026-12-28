@@ -1,80 +1,94 @@
 
 // Moodify - Mood-based music recommendations
 
+
 const songs = [
     {
         title: "Sunshine Days",
         artist: "The Happy Notes",
         mood: "Happy",
-        emoji: "☀️"
+        emoji: "☀️",
+        file: "assets/music/sunshine.mp3"
     },
     {
         title: "Golden Hour",
         artist: "Dreamy Sounds",
         mood: "Happy",
-        emoji: "🌅"
+        emoji: "🌅",
+        file: "assets/music/golden-hour.mp3"
     },
     {
         title: "Midnight Rain",
         artist: "Soft Echo",
         mood: "Sad",
-        emoji: "🌧️"
+        emoji: "🌧️",
+        file: "assets/music/midnight-rain.mp3"
     },
     {
         title: "Fading Memories",
         artist: "Silent Waves",
         mood: "Sad",
-        emoji: "🌙"
+        emoji: "🌙",
+        file: "assets/music/fading-memories.mp3"
     },
     {
         title: "Break the Silence",
         artist: "Rebel Hearts",
         mood: "Angry",
-        emoji: "⚡"
+        emoji: "⚡",
+        file: "assets/music/break-the-silence.mp3"
     },
     {
         title: "Fire Within",
         artist: "The Rebels",
         mood: "Angry",
-        emoji: "🔥"
+        emoji: "🔥",
+        file: "assets/music/fire-within.mp3"
     },
     {
         title: "Peaceful Mind",
         artist: "Nature Sounds",
         mood: "Relaxed",
-        emoji: "🌿"
+        emoji: "🌿",
+        file: "assets/music/peaceful-mind.mp3"
     },
     {
         title: "Ocean Breeze",
         artist: "Calm Collective",
         mood: "Relaxed",
-        emoji: "🌊"
+        emoji: "🌊",
+        file: "assets/music/ocean-breeze.mp3"
     },
     {
         title: "Endless Love",
         artist: "Velvet Voices",
         mood: "Romantic",
-        emoji: "❤️"
+        emoji: "❤️",
+        file: "assets/music/endless-love.mp3"
     },
     {
         title: "Only You",
         artist: "Moonlight Duo",
         mood: "Romantic",
-        emoji: "🌹"
+        emoji: "🌹",
+        file: "assets/music/only-you.mp3"
     },
     {
         title: "Unstoppable",
         artist: "Rise Up",
         mood: "Motivated",
-        emoji: "🚀"
+        emoji: "🚀",
+        file: "assets/music/unstoppable.mp3"
     },
     {
         title: "Dream Big",
         artist: "Power Beats",
         mood: "Motivated",
-        emoji: "💪"
+        emoji: "💪",
+        file: "assets/music/dream-big.mp3"
     }
 ];
+
 
 // Get website elements
 const moodCards = document.querySelectorAll(".mood-card");
@@ -109,6 +123,10 @@ function showRecommendations(mood) {
                     <div class="song-emoji">${song.emoji}</div>
 
                     <h3>${song.title}</h3>
+                    
+                    <button class="play-button" onclick="playSong(${JSON.stringify(song).replace(/"/g, '&quot;')})">
+                        ▶ Play
+                    </button>  
 
                     <p>${song.artist}</p>
 
@@ -122,5 +140,23 @@ function showRecommendations(mood) {
 
     recommendationSection.scrollIntoView({
         behavior: "smooth"
+    });
+}
+
+
+const audioPlayer = document.getElementById("audioPlayer");
+const playerTitle = document.getElementById("playerTitle");
+const playerArtist = document.getElementById("playerArtist");
+
+// Play a selected song
+function playSong(song) {
+
+    audioPlayer.src = song.file;
+
+    playerTitle.textContent = song.title;
+    playerArtist.textContent = song.artist;
+
+    audioPlayer.play().catch(() => {
+        alert("Please add the audio file to assets/music first.");
     });
 }
