@@ -107,6 +107,15 @@ moodCards.forEach(card => {
     });
 });
 
+const moodDescriptions = {
+    Happy: "A little sunshine for your day ☀️",
+    Sad: "It's okay to feel everything. 🌧️",
+    Angry: "Let it out. Find your rhythm. ⚡",
+    Relaxed: "Take a breath and slow down. 🌿",
+    Romantic: "For the moments that feel like love. ❤️",
+    Motivated: "Keep going. You're capable of more. 🚀"
+};
+
 // Display songs based on selected mood
 function showRecommendations(mood) {
 
@@ -116,6 +125,7 @@ function showRecommendations(mood) {
         <h2>Music for your ${mood} mood</h2>
 
         <p>Here are some songs selected just for you.</p>
+        <p class="mood-description">${moodDescriptions[mood]}</p>
 
         
 
@@ -433,4 +443,15 @@ audioPlayer.addEventListener("ended", function() {
     pauseButton.textContent = "▶ Play";
     progressBar.value = 0;
     currentTime.textContent = "0:00";
+});
+
+document.getElementById("surpriseButton").addEventListener("click", function() {
+    const randomIndex = Math.floor(Math.random() * songs.length);
+    const randomSong = songs[randomIndex];
+
+    showRecommendations(randomSong.mood);
+
+    setTimeout(function() {
+        playSong(randomSong);
+    }, 500);
 });
