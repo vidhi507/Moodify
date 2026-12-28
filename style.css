@@ -17,12 +17,16 @@ body {
 header {
     background-color: #171226;
     padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    
 }
 
 .logo {
@@ -284,4 +288,44 @@ footer {
 
 .play-button:hover {
     background-color: #8755d3;
+}
+
+/* Navbar Search */
+
+/* Navbar Search */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links li {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links input {
+    width: 145px;
+    padding: 8px 12px;
+    border: 1px solid #8b5cf6;
+    border-radius: 20px;
+    background: #241b35;
+    color: white;
+    font-size: 13px;
+    outline: none;
+}
+
+.nav-links input::placeholder {
+    color: #b8a9cc;
+}
+
+.search-button {
+    margin-left: -20px;
+    padding: 6px;
+    border: none;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
 }

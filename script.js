@@ -115,13 +115,13 @@ function showRecommendations(mood) {
 
         <p>Here are some songs selected just for you.</p>
 
-        <div class="song-container">
+        
 
-            ${filteredSongs.map((song, index) => `
+        <div class="song-container" id="songContainer">
+
+            ${filteredSongs.map(song => `
                 <div class="song-card">
-
                     <div class="song-emoji">${song.emoji}</div>
-
                     <h3>${song.title}</h3>
 
                     <button class="play-button" onclick="playSongByIndex(${songs.indexOf(song)})">
@@ -129,9 +129,7 @@ function showRecommendations(mood) {
                     </button>
 
                     <p>${song.artist}</p>
-
                     <span>${song.mood}</span>
-
                 </div>
             `).join("")}
 
@@ -181,5 +179,72 @@ pauseButton.addEventListener("click", () => {
     } else {
         audioPlayer.pause();
         pauseButton.textContent = "▶ Resume";
+    }
+});
+
+function searchSongs() {
+
+    const searchInput = document.getElementById("searchInput");
+
+    const searchValue = searchInput.value.toLowerCase();
+
+    const filteredSongs = songs.filter(song =>
+        song.title.toLowerCase().includes(searchValue) ||
+        song.artist.toLowerCase().includes(searchValue)
+    );
+
+    const songContainer = document.getElementById("songContainer");
+
+    if (filteredSongs.length === 0) {
+    songContainer.innerHTML = "<p>No songs found. Try another search.</p>";}   
+    else {
+    songContainer.innerHTML = filteredSongs.map(song => `
+        <div class="song-card">
+            <div class="song-emoji">${song.emoji}</div>
+            <h3>${song.title}</h3>
+
+            <button class="play-button" onclick="playSongByIndex(${songs.indexOf(song)})">
+                ▶ Play
+            </button>
+
+            <p>${song.artist}</p>
+            <span>${song.mood}</span>
+        </div>
+    `).join("");
+    }
+
+    songContainer.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+    });
+
+    songContainer.innerHTML = filteredSongs.map(song => `
+        <div class="song-card">
+
+            <div class="song-emoji">${song.emoji}</div>
+
+            <h3>${song.title}</h3>
+
+            <button class="play-button" onclick="playSongByIndex(${songs.indexOf(song)})">
+                ▶ Play
+            </button>
+
+            <p>${song.artist}</p>
+
+            <span>${song.mood}</span>
+
+        </div>
+    `).join("");
+
+    
+}
+
+// Search when the button is clicked
+document.getElementById("searchButton").addEventListener("click", searchSongs);
+
+// Search when Enter is pressed
+document.getElementById("searchInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchSongs();
     }
 });
