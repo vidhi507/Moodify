@@ -150,12 +150,65 @@ function showRecommendations(mood) {
 
 
 const audioPlayer = document.getElementById("audioPlayer");
+let currentSongIndex = -1;
+
+const previousButton = document.getElementById("previousButton");
+const nextButton = document.getElementById("nextButton");
+const progressBar = document.getElementById("progressBar");
+
+const volumeControl = document.getElementById("volumeControl");
+
+// Set the initial volume
+audioPlayer.volume = volumeControl.value;
+
+// Change volume when slider moves
+volumeControl.addEventListener("input", function() {
+    audioPlayer.volume = volumeControl.value;
+});
+const currentTime = document.getElementById("currentTime");
+const duration = document.getElementById("duration");
+
+// Convert seconds into minutes and seconds
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+}
+
+// Update progress bar while song plays
+audioPlayer.addEventListener("timeupdate", function() {
+    if (audioPlayer.duration) {
+        progressBar.value =
+            (audioPlayer.currentTime / audioPlayer.duration) * 100;
+
+        currentTime.textContent = formatTime(audioPlayer.currentTime);
+    }
+});
+
+// Display song duration
+audioPlayer.addEventListener("loadedmetadata", function() {
+    duration.textContent = formatTime(audioPlayer.duration);
+});
+
+// Allow users to move through the song
+progressBar.addEventListener("input", function() {
+    if (audioPlayer.duration) {
+        audioPlayer.currentTime =
+            (progressBar.value / 100) * audioPlayer.duration;
+    }
+});
 const playerTitle = document.getElementById("playerTitle");
 const playerArtist = document.getElementById("playerArtist");
 const pauseButton = document.getElementById("pauseButton");
 
 // Play a selected song
 function playSong(song) {
+    currentSongIndex = songs.indexOf(song);
+    if (song.file !== "assets/music/sunshine.mp3") {
+    alert("This song is not available yet. More music will be added soon!");
+    return;
+    }
     audioPlayer.src = song.file;
     playerTitle.textContent = song.title;
     playerArtist.textContent = song.artist;
@@ -305,16 +358,16 @@ function showFavourites() {
                 <div class="song-card">
                     <div class="song-emoji">${song.emoji}</div>
                     <h3>${song.title}</h3>
-                    <button class="play-button"
-                        onclick="playSongByIndex(${songs.indexOf(song)})">
+                    <button class="favourite-play-button"
+                        onclick="playSongByIndex(${songs.findIndex(originalSong => originalSong.title === song.title)})">
                         ▶ Play
                     </button>
                     <button class="favourite-button active"
-                        onclick="toggleFavourite(${songs.indexOf(song)}); showFavourites(); updateFavouritesCount()">
+                        onclick="toggleFavourite(${songs.findIndex(originalSong => originalSong.title === song.title)}); showFavourites(); updateFavouritesCount()"
                         ♥
                     </button>
                     <p>${song.artist}</p>
-                    <span>${song.mood}</span>
+                    
                 </div>
             `).join("")}
         </div>
@@ -351,4 +404,33 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 
+});
+
+// Play previous song
+previousButton.addEventListener("click", function() {
+    if (currentSongIndex === -1) {
+        alert("Please select a song first!");
+        return;
+    }
+
+    let previousIndex = (currentSongIndex - 1 + songs.length) % songs.length;
+    playSong(songs[previousIndex]);
+});
+
+// Play next song
+nextButton.addEventListener("click", function() {
+    if (currentSongIndex === -1) {
+        alert("Please select a song first!");
+        return;
+    }
+
+    let nextIndex = (currentSongIndex + 1) % songs.length;
+    playSong(songs[nextIndex]);
+});
+
+// Reset player when a song finishes
+audioPlayer.addEventListener("ended", function() {
+    pauseButton.textContent = "▶ Play";
+    progressBar.value = 0;
+    currentTime.textContent = "0:00";
 });
