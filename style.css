@@ -199,3 +199,51 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* Song Recommendation Cards */
+
+.song-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 750px;
+    margin: 35px auto 0;
+}
+
+.song-card {
+    background-color: #211a34;
+    border: 1px solid #392d50;
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.song-card:hover {
+    transform: translateY(-5px);
+    border-color: #b58aff;
+}
+
+.song-emoji {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.song-card h3 {
+    margin-bottom: 10px;
+}
+
+.song-card p {
+    color: #bdb4ca;
+    margin-bottom: 15px;
+}
+
+.song-card span {
+    color: #b58aff;
+    font-size: 13px;
+}
+
+@media (max-width: 480px) {
+    .song-container {
+        grid-template-columns: 1fr;
+    }
+}
