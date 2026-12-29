@@ -102,7 +102,9 @@ moodCards.forEach(card => {
 
         const selectedMood = this.dataset.mood;
 
-        showRecommendations(selectedMood);
+        localStorage.setItem("selectedMood", selectedMood);
+
+        window.location.href = "discover.html";
 
     });
 });
@@ -155,13 +157,14 @@ const progressBar = document.getElementById("progressBar");
 
 const volumeControl = document.getElementById("volumeControl");
 
-// Set the initial volume
-audioPlayer.volume = volumeControl.value;
-
-// Change volume when slider moves
-volumeControl.addEventListener("input", function() {
+// Set the initial volume and listen for changes
+if (audioPlayer && volumeControl) {
     audioPlayer.volume = volumeControl.value;
-});
+
+    volumeControl.addEventListener("input", function() {
+        audioPlayer.volume = volumeControl.value;
+    });
+}
 const currentTime = document.getElementById("currentTime");
 const duration = document.getElementById("duration");
 
@@ -173,28 +176,32 @@ function formatTime(seconds) {
     return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
 }
 
+
 // Update progress bar while song plays
-audioPlayer.addEventListener("timeupdate", function() {
-    if (audioPlayer.duration) {
-        progressBar.value =
-            (audioPlayer.currentTime / audioPlayer.duration) * 100;
+if (audioPlayer && progressBar && currentTime && duration) {
 
-        currentTime.textContent = formatTime(audioPlayer.currentTime);
-    }
-});
+    audioPlayer.addEventListener("timeupdate", function() {
+        if (audioPlayer.duration) {
+            progressBar.value =
+                (audioPlayer.currentTime / audioPlayer.duration) * 100;
 
-// Display song duration
-audioPlayer.addEventListener("loadedmetadata", function() {
-    duration.textContent = formatTime(audioPlayer.duration);
-});
+            currentTime.textContent = formatTime(audioPlayer.currentTime);
+        }
+    });
 
-// Allow users to move through the song
-progressBar.addEventListener("input", function() {
-    if (audioPlayer.duration) {
-        audioPlayer.currentTime =
-            (progressBar.value / 100) * audioPlayer.duration;
-    }
-});
+    // Display song duration
+    audioPlayer.addEventListener("loadedmetadata", function() {
+        duration.textContent = formatTime(audioPlayer.duration);
+    });
+
+    // Allow users to move through the song
+    progressBar.addEventListener("input", function() {
+        if (audioPlayer.duration) {
+            audioPlayer.currentTime =
+                (progressBar.value / 100) * audioPlayer.duration;
+        }
+    });
+}
 const playerTitle = document.getElementById("playerTitle");
 const playerArtist = document.getElementById("playerArtist");
 const pauseButton = document.getElementById("pauseButton");
@@ -225,20 +232,23 @@ function playSongByIndex(index) {
 }
 
 // Play and pause button
-pauseButton.addEventListener("click", () => {
-    if (audioPlayer.paused) {
-        if (!audioPlayer.src) {
-            alert("Please select a song first!");
-            return;
-        }
+// Play and pause button
+if (pauseButton && audioPlayer) {
+    pauseButton.addEventListener("click", () => {
+        if (audioPlayer.paused) {
+            if (!audioPlayer.src) {
+                alert("Please select a song first!");
+                return;
+            }
 
-        audioPlayer.play();
-        pauseButton.textContent = "⏸ Pause";
-    } else {
-        audioPlayer.pause();
-        pauseButton.textContent = "▶ Resume";
-    }
-});
+            audioPlayer.play();
+            pauseButton.textContent = "⏸ Pause";
+        } else {
+            audioPlayer.pause();
+            pauseButton.textContent = "▶ Resume";
+        }
+    });
+}
 
 
 async function searchSongs() {
@@ -289,14 +299,20 @@ async function searchSongs() {
 
 
 // Search when the button is clicked
-document.getElementById("searchButton").addEventListener("click", searchSongs);
+// Search when the button is clicked
+const searchButton = document.getElementById("searchButton");
+const searchInput = document.getElementById("searchInput");
 
-// Search when Enter is pressed
-document.getElementById("searchInput").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        searchSongs();
-    }
-});
+if (searchButton && searchInput) {
+    searchButton.addEventListener("click", searchSongs);
+
+    // Search when Enter is pressed
+    searchInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            searchSongs();
+        }
+    });
+}
 
 
 function toggleFavourite(song) {
@@ -320,52 +336,49 @@ function toggleFavourite(song) {
 
 
 function updateFavouritesCount() {
-    document.getElementById("favouritesCount").textContent = favourites.length;
+    const favouritesCount = document.getElementById("favouritesCount");
+
+    if (favouritesCount) {
+        favouritesCount.textContent = favourites.length;
+    }
 }
 
 //Display favourite songs
 function showFavourites() {
-    const recommendationSection = document.querySelector(".recommendation-section");
+    const container = document.getElementById("favouritesContainer");
+
+    if (!container) return;
 
     if (favourites.length === 0) {
-        recommendationSection.innerHTML = `
-            <h2>Your Favourites ❤️</h2>
-            <p>You haven't added any favourite songs yet.</p>
+        container.innerHTML = `
+            <p>You haven't added any favourite songs yet. ❤️</p>
         `;
         return;
     }
 
-    recommendationSection.innerHTML = `
-        <h2>Your Favourite Songs ❤️</h2>
-        <p>All the songs you've saved in one place.</p>
+    container.innerHTML = favourites.map((song, index) => `
+        <div class="song-card">
 
-        <div class="song-container">
-            ${favourites.map((song, index) => `
-                <div class="song-card">
-                    ${song.image
-                        ? `<img src="${song.image}" alt="${song.title}" class="album-cover">`
-                        : `<div class="song-emoji">${song.emoji || "🎵"}</div>`
-                    }
+            ${song.image
+                ? `<img src="${song.image}" alt="${song.title}" class="album-cover">`
+                : `<div class="song-emoji">${song.emoji || "🎵"}</div>`
+            }
+
             <h3>${song.title}</h3>
-                    <p>${song.artist}</p>
+            <p>${song.artist}</p>
 
-                    <button class="favourite-play-button"
-                        onclick="playFavouriteSong(${index})">
-                        ▶ Play
-                    </button>
+            <button class="favourite-play-button"
+                onclick="playFavouriteSong(${index})">
+                ▶ Play
+            </button>
 
-                    <button class="favourite-button active"
-                        onclick="removeFavourite(${index})">
-                        ♥
-                    </button>
-                </div>
-            `).join("")}
+            <button class="favourite-button active"
+                onclick="removeFavourite(${index})">
+                ♥
+            </button>
+
         </div>
-    `;
-
-    recommendationSection.scrollIntoView({
-        behavior: "smooth"
-    });
+    `).join("");
 }
 
 
@@ -375,7 +388,21 @@ function playFavouriteSong(index) {
     if (!song) return;
 
     if (song.file.startsWith("http")) {
-        playJamendoSong(song);
+
+        const jamendoFavourites = favourites.filter(
+            favourite => favourite.file.startsWith("http")
+        );
+
+        jamendoSongs = jamendoFavourites;
+
+        const songIndex = jamendoSongs.findIndex(
+            favourite =>
+                favourite.title === song.title &&
+                favourite.artist === song.artist
+        );
+
+        playJamendoSongByIndex(songIndex);
+
     } else {
         playSong(song);
     }
@@ -396,10 +423,7 @@ function removeFavourite(index) {
 
 
 
-document.getElementById("favouritesLink").addEventListener("click", function(event) {
-    event.preventDefault();
-    showFavourites();
-});
+// Favourites now opens as a separate page
 
 updateFavouritesCount();
 
@@ -407,45 +431,70 @@ document.addEventListener("DOMContentLoaded", function() {
 
     const backToTopButton = document.getElementById("backToTop");
 
-    backToTopButton.addEventListener("click", function() {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    });
+    if (backToTopButton) {
 
-    window.addEventListener("scroll", function() {
-        if (window.scrollY > 300) {
-            backToTopButton.style.display = "block";
-        } else {
-            backToTopButton.style.display = "none";
-        }
-    });
+        backToTopButton.addEventListener("click", function() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+
+        window.addEventListener("scroll", function() {
+            if (window.scrollY > 300) {
+                backToTopButton.style.display = "block";
+            } else {
+                backToTopButton.style.display = "none";
+            }
+        });
+
+    }
 
 });
 
 // Play previous song
-previousButton.addEventListener("click", function() {
+if (previousButton) {
+    previousButton.addEventListener("click", function() {
 
-    if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
-        let previousIndex =
-            (currentJamendoIndex - 1 + jamendoSongs.length) % jamendoSongs.length;
+        if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
+            let previousIndex =
+                (currentJamendoIndex - 1 + jamendoSongs.length) % jamendoSongs.length;
 
-        playJamendoSongByIndex(previousIndex);
-        return;
-    }
+            playJamendoSongByIndex(previousIndex);
+            return;
+        }
 
-    if (currentSongIndex !== -1) {
-        let previousIndex =
-            (currentSongIndex - 1 + songs.length) % songs.length;
+        if (currentSongIndex !== -1) {
+            let previousIndex =
+                (currentSongIndex - 1 + songs.length) % songs.length;
 
-        playSong(songs[previousIndex]);
-        return;
-    }
+            playSong(songs[previousIndex]);
+            return;
+        }
 
-    alert("Please select a song first!");
-});
+        alert("Please select a song first!");
+    });
+}
 
+// Play next song
+if (nextButton) {
+    nextButton.addEventListener("click", function() {
+
+        if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
+            let nextIndex = (currentJamendoIndex + 1) % jamendoSongs.length;
+            playJamendoSongByIndex(nextIndex);
+            return;
+        }
+
+        if (currentSongIndex !== -1) {
+            let nextIndex = (currentSongIndex + 1) % songs.length;
+            playSong(songs[nextIndex]);
+            return;
+        }
+
+        alert("Please select a song first!");
+    });
+}
 // Play next song
 nextButton.addEventListener("click", function() {
 
@@ -464,48 +513,49 @@ nextButton.addEventListener("click", function() {
     alert("Please select a song first!");
 });
 
-// Reset player when a song finishes
-audioPlayer.addEventListener("ended", function() {
+// Automatically play the next song when one finishes
+if (audioPlayer) {
+    audioPlayer.addEventListener("ended", function() {
 
-    progressBar.value = 0;
-    currentTime.textContent = "0:00";
+        progressBar.value = 0;
+        currentTime.textContent = "0:00";
 
-    if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
+        if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
 
-        let nextIndex = (currentJamendoIndex + 1) % jamendoSongs.length;
+            let nextIndex = (currentJamendoIndex + 1) % jamendoSongs.length;
+            playJamendoSongByIndex(nextIndex);
 
-        playJamendoSongByIndex(nextIndex);
+        } else if (currentSongIndex !== -1) {
 
-    } else if (currentSongIndex !== -1) {
+            let nextIndex = (currentSongIndex + 1) % songs.length;
+            playSong(songs[nextIndex]);
 
-        let nextIndex = (currentSongIndex + 1) % songs.length;
+        } else {
 
-        playSong(songs[nextIndex]);
+            pauseButton.textContent = "▶ Play";
 
-    } else {
+        }
 
-        pauseButton.textContent = "▶ Play";
+    });
+}
 
-    }
+const surpriseButton = document.getElementById("surpriseButton");
 
-});
+if (surpriseButton) {
+    surpriseButton.addEventListener("click", function() {
 
-document.getElementById("surpriseButton").addEventListener("click", async function() {
+        const moods = Object.keys(jamendoMoodTags);
 
-    const moods = Object.keys(jamendoMoodTags);
+        const randomMood = moods[
+            Math.floor(Math.random() * moods.length)
+        ];
 
-    const randomMood = moods[Math.floor(Math.random() * moods.length)];
+        localStorage.setItem("selectedMood", randomMood);
 
-    showRecommendations(randomMood);
+        window.location.href = "discover.html";
 
-    await loadJamendoByMood(randomMood);
-
-    if (jamendoSongs.length > 0) {
-        const randomIndex = Math.floor(Math.random() * jamendoSongs.length);
-        playJamendoSongByIndex(randomIndex);
-    }
-
-});
+    });
+}
 
 
 
@@ -558,6 +608,8 @@ async function loadJamendoByMood(mood) {
 
     const container = document.getElementById("jamendoSongContainer");
 
+    if (!container) return;
+
     container.innerHTML = "<p>Finding music for your mood...</p>";
 
     try {
@@ -593,6 +645,7 @@ async function loadJamendoByMood(mood) {
 
 function displayJamendoSongs() {
     const container = document.getElementById("jamendoSongContainer");
+    if (!container) return;
 
     if (jamendoSongs.length === 0) {
         container.innerHTML = "<p>No songs available right now.</p>";
@@ -657,5 +710,22 @@ function playJamendoSong(song) {
 }
 
 // Fetch multiple songs when the website loads
-loadJamendoSongs();
+// Load Jamendo songs only on pages with a song container
+// Load music when the page opens
+if (document.getElementById("jamendoSongContainer")) {
 
+    const savedMood = localStorage.getItem("selectedMood");
+
+    if (savedMood) {
+        localStorage.removeItem("selectedMood");
+        showRecommendations(savedMood);
+    } else {
+        loadJamendoSongs();
+    }
+
+}
+
+// Display favourites when the Favourites page opens
+if (document.getElementById("favouritesContainer")) {
+    showFavourites();
+}

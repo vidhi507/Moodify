@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favourites | Moodify</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h1 class="logo">Moodify</h1>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="discover.html">Discover</a></li>
+                <li><a href="favourites.html" class="active">❤️ Favourites</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="recommendation-section">
+            <h2>Your Favourite Songs ❤️</h2>
+            <p>All your favourite music in one place.</p>
+
+            <div id="favouritesContainer" class="song-container"></div>
+        </section>
+
+        <!-- Music Player -->
+<div class="music-player" id="musicPlayer">
+    <h3 id="playerTitle">No song selected</h3>
+    <p id="playerArtist">Choose a song to begin</p>
+
+    <audio id="audioPlayer"></audio>
+
+    <div class="progress-container">
+        <span id="currentTime">0:00</span>
+
+        <input type="range" id="progressBar"
+            value="0" min="0" max="100">
+
+        <span id="duration">0:00</span>
+    </div>
+
+    <div class="player-controls">
+        <button id="previousButton" class="control-button">⏮</button>
+
+        <button id="pauseButton" class="play-button" type="button">
+            ▶ Play
+        </button>
+
+        <button id="nextButton" class="control-button">⏭</button>
+    </div>
+
+    <div class="volume-container">
+        <span>🔉</span>
+        <input type="range" id="volumeControl"
+            min="0" max="1" step="0.01" value="1">
+        <span>🔊</span>
+    </div>
+</div>
+    </main>
+
+    <footer class="footer">
+        <p>Made with ❤️ for every mood.</p>
+        <p>© 2026 Moodify. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
