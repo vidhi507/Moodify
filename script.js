@@ -455,3 +455,96 @@ document.getElementById("surpriseButton").addEventListener("click", function() {
         playSong(randomSong);
     }, 500);
 });
+
+
+const JAMENDO_CLIENT_ID = "f882d19b";
+
+// Store songs received from Jamendo
+let jamendoSongs = [];
+
+async function loadJamendoSongs() {
+    const url = `https://api.jamendo.com/v3.0/tracks/?client_id=${JAMENDO_CLIENT_ID}&format=json&limit=12&tags=pop&audioformat=mp32`;
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Unable to connect to Jamendo.");
+        }
+
+        const data = await response.json();
+
+        jamendoSongs = data.results.map(track => ({
+            title: track.name,
+            artist: track.artist_name,
+            file: track.audio,
+            image: track.image,
+            shareurl: track.shareurl,
+            license: track.license_ccurl,
+            duration: track.duration
+        }));
+
+        console.log("Jamendo songs loaded:", jamendoSongs);
+        console.table(jamendoSongs);
+        displayJamendoSongs();
+
+    } catch (error) {
+        console.error("Jamendo loading error:", error);
+    }
+}
+
+// Display Jamendo songs on the website
+function displayJamendoSongs() {
+    const container = document.getElementById("jamendoSongContainer");
+
+    if (jamendoSongs.length === 0) {
+        container.innerHTML = "<p>No songs available right now.</p>";
+        return;
+    }
+
+    container.innerHTML = jamendoSongs.map((song, index) => `
+        <div class="song-card">
+            <img src="${song.image}" alt="${song.title}" class="album-cover">
+
+            <h3>${song.title}</h3>
+            <p>${song.artist}</p>
+
+            <button class="play-button" onclick="playJamendoSongByIndex(${index})">
+                ▶ Play
+            </button>
+        </div>
+    `).join("");
+}
+
+// Play a Jamendo song by its index
+function playJamendoSongByIndex(index) {
+    const song = jamendoSongs[index];
+
+    if (song) {
+        playJamendoSong(song);
+    }
+}
+
+// Play a Jamendo song
+function playJamendoSong(song) {
+    audioPlayer.pause();
+
+    audioPlayer.src = song.file;
+
+    playerTitle.textContent = song.title;
+    playerArtist.textContent = song.artist;
+
+    audioPlayer.load();
+
+    audioPlayer.play()
+        .then(() => {
+            pauseButton.textContent = "⏸ Pause";
+        })
+        .catch(error => {
+            console.error("Playback error:", error);
+            alert("This song couldn't be played. Please try another one.");
+        });
+}
+
+// Fetch multiple songs when the website loads
+loadJamendoSongs();

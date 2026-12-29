@@ -550,3 +550,78 @@ footer {
     transform: scale(1.05);
     box-shadow: 0 0 15px rgba(192, 57, 169, 0.5);
 }
+
+#youtubePlayerContainer {
+    width: 100%;
+    max-width: 500px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(142, 68, 173, 0.3);
+}
+
+#youtubePlayer {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+}
+
+
+/* Discover Music Section */
+.discover-section {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.discover-section h2 {
+    font-size: 30px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.discover-section > p {
+    color: #b8a9d9;
+    margin-bottom: 30px;
+}
+
+/* Jamendo Album Artwork */
+.album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+/* Discover Music Cards */
+#jamendoSongContainer .song-card {
+    background: #211a35;
+    border: 1px solid #382b50;
+    border-radius: 16px;
+    padding: 18px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+#jamendoSongContainer .song-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px rgba(142, 68, 173, 0.3);
+}
+
+#jamendoSongContainer .song-card h3 {
+    color: white;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+#jamendoSongContainer .song-card p {
+    color: #b8a9d9;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+#jamendoSongContainer .play-button {
+    width: 100%;
+    margin-top: 5px;
+}
