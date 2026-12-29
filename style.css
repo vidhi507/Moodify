@@ -625,3 +625,46 @@ footer {
     width: 100%;
     margin-top: 5px;
 }
+
+/* Jamendo Search Bar */
+.jamendo-search {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px auto 35px;
+    max-width: 550px;
+}
+
+.jamendo-search input {
+    flex: 1;
+    padding: 13px 18px;
+    border: 1px solid #594477;
+    border-radius: 25px;
+    background: #211a35;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.jamendo-search input:focus {
+    border-color: #b45de5;
+}
+
+.jamendo-search input::placeholder {
+    color: #a99bbd;
+}
+
+.jamendo-search button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #8e44ad, #c039a9);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.jamendo-search button:hover {
+    transform: scale(1.05);
+}

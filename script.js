@@ -106,6 +106,15 @@ moodCards.forEach(card => {
 
     });
 });
+// Jamendo tags for each Moodify mood
+const jamendoMoodTags = {
+    Happy: "happy,upbeat",
+    Sad: "sad,melancholic",
+    Angry: "rock,metal",
+    Relaxed: "ambient,chill",
+    Romantic: "love,romantic",
+    Motivated: "motivational,energetic"
+};
 
 const moodDescriptions = {
     Happy: "A little sunshine for your day ☀️",
@@ -117,43 +126,21 @@ const moodDescriptions = {
 };
 
 // Display songs based on selected mood
+
 function showRecommendations(mood) {
-
-    const filteredSongs = songs.filter(song => song.mood === mood);
-
     recommendationSection.innerHTML = `
         <h2>Music for your ${mood} mood</h2>
 
         <p>Here are some songs selected just for you.</p>
-        <p class="mood-description">${moodDescriptions[mood]}</p>
 
-        
-
-        <div class="song-container" id="songContainer">
-
-            ${filteredSongs.map(song => `
-                <div class="song-card">
-                    <div class="song-emoji">${song.emoji}</div>
-                    <h3>${song.title}</h3>
-
-                    <button class="play-button" onclick="playSongByIndex(${songs.indexOf(song)})">
-                        ▶ Play
-                    </button>
-
-                    <button class="favourite-button ${favourites.some(favourite => favourite.title === song.title) ? "active" : ""}"
-                        onclick="toggleFavourite(${songs.indexOf(song)}); this.classList.toggle('active')">
-                        ♡
-                    </button>
-
-                    <p>${song.artist}</p>
-                    <span>${song.mood}</span>
-                </div>
-            `).join("")}
-
-        </div>
+        <p class="mood-description">
+            ${moodDescriptions[mood]}
+        </p>
     `;
 
-    recommendationSection.scrollIntoView({
+    loadJamendoByMood(mood);
+
+    document.getElementById("discoverMusic").scrollIntoView({
         behavior: "smooth"
     });
 }
@@ -215,6 +202,7 @@ const pauseButton = document.getElementById("pauseButton");
 // Play a selected song
 function playSong(song) {
     currentSongIndex = songs.indexOf(song);
+    currentJamendoIndex = -1;
     if (song.file !== "assets/music/sunshine.mp3") {
     alert("This song is not available yet. More music will be added soon!");
     return;
@@ -252,67 +240,53 @@ pauseButton.addEventListener("click", () => {
     }
 });
 
-function searchSongs() {
 
+async function searchSongs() {
     const searchInput = document.getElementById("searchInput");
+    const searchValue = searchInput.value.trim();
 
-    const searchValue = searchInput.value.toLowerCase();
+    const container = document.getElementById("jamendoSongContainer");
 
-    const filteredSongs = songs.filter(song =>
-        song.title.toLowerCase().includes(searchValue) ||
-        song.artist.toLowerCase().includes(searchValue)
-    );
-
-    const songContainer = document.getElementById("songContainer");
-
-    if (filteredSongs.length === 0) {
-    songContainer.innerHTML = "<p>No songs found. Try another search.</p>";}   
-    else {
-    songContainer.innerHTML = filteredSongs.map(song => `
-        <div class="song-card">
-            <div class="song-emoji">${song.emoji}</div>
-            <h3>${song.title}</h3>
-
-            <button class="play-button" onclick="playSongByIndex(${songs.indexOf(song)})">
-                ▶ Play
-            </button>
-
-            <p>${song.artist}</p>
-            <span>${song.mood}</span>
-        </div>
-    `).join("");
+    if (searchValue === "") {
+        loadJamendoSongs();
+        return;
     }
 
-    songContainer.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-    });
+    container.innerHTML = "<p>Searching for music...</p>";
 
-    songContainer.innerHTML = filteredSongs.map(song => `
-        <div class="song-card">
+    const url = `https://api.jamendo.com/v3.0/tracks/?client_id=${JAMENDO_CLIENT_ID}&format=json&limit=12&search=${encodeURIComponent(searchValue)}&audioformat=mp32`;
 
-            <div class="song-emoji">${song.emoji}</div>
+    try {
+        const response = await fetch(url);
 
-            <h3>${song.title}</h3>
+        if (!response.ok) {
+            throw new Error("Search failed.");
+        }
 
-            <button class="play-button" onclick="playSongByIndex(${songs.indexOf(song)})">
-                ▶ Play
-            </button>
+        const data = await response.json();
 
-           <button class="favourite-button ${favourites.some(favourite => favourite.title === song.title) ? "active" : ""}"
-                onclick="toggleFavourite(${songs.indexOf(song)}); this.classList.toggle('active')">
-                ♡
-            </button>
+        jamendoSongs = data.results.map(track => ({
+            title: track.name,
+            artist: track.artist_name,
+            file: track.audio,
+            image: track.image,
+            shareurl: track.shareurl,
+            license: track.license_ccurl,
+            duration: track.duration
+        }));
 
-            <p>${song.artist}</p>
+        displayJamendoSongs();
 
-            <span>${song.mood}</span>
+        document.getElementById("discoverMusic").scrollIntoView({
+            behavior: "smooth"
+        });
 
-        </div>
-    `).join("");
-
-    
+    } catch (error) {
+        console.error("Jamendo search error:", error);
+        container.innerHTML = "<p>Unable to search right now. Please try again.</p>";
+    }
 }
+
 
 // Search when the button is clicked
 document.getElementById("searchButton").addEventListener("click", searchSongs);
@@ -324,16 +298,17 @@ document.getElementById("searchInput").addEventListener("keydown", function(even
     }
 });
 
-function toggleFavourite(index) {
-    const song = songs[index];
 
+function toggleFavourite(song) {
     const alreadyFavourite = favourites.some(
-        favourite => favourite.title === song.title
+        favourite => favourite.title === song.title &&
+                     favourite.artist === song.artist
     );
 
     if (alreadyFavourite) {
         favourites = favourites.filter(
-            favourite => favourite.title !== song.title
+            favourite => !(favourite.title === song.title &&
+                           favourite.artist === song.artist)
         );
     } else {
         favourites.push(song);
@@ -342,6 +317,7 @@ function toggleFavourite(index) {
     localStorage.setItem("favourites", JSON.stringify(favourites));
     updateFavouritesCount();
 }
+
 
 function updateFavouritesCount() {
     document.getElementById("favouritesCount").textContent = favourites.length;
@@ -364,29 +340,61 @@ function showFavourites() {
         <p>All the songs you've saved in one place.</p>
 
         <div class="song-container">
-            ${favourites.map(song => `
+            ${favourites.map((song, index) => `
                 <div class="song-card">
-                    <div class="song-emoji">${song.emoji}</div>
-                    <h3>${song.title}</h3>
+                    ${song.image
+                        ? `<img src="${song.image}" alt="${song.title}" class="album-cover">`
+                        : `<div class="song-emoji">${song.emoji || "🎵"}</div>`
+                    }
+            <h3>${song.title}</h3>
+                    <p>${song.artist}</p>
+
                     <button class="favourite-play-button"
-                        onclick="playSongByIndex(${songs.findIndex(originalSong => originalSong.title === song.title)})">
+                        onclick="playFavouriteSong(${index})">
                         ▶ Play
                     </button>
+
                     <button class="favourite-button active"
-                        onclick="toggleFavourite(${songs.findIndex(originalSong => originalSong.title === song.title)}); showFavourites(); updateFavouritesCount()"
+                        onclick="removeFavourite(${index})">
                         ♥
                     </button>
-                    <p>${song.artist}</p>
-                    
                 </div>
             `).join("")}
         </div>
     `;
 
     recommendationSection.scrollIntoView({
-    behavior: "smooth"
+        behavior: "smooth"
     });
 }
+
+
+function playFavouriteSong(index) {
+    const song = favourites[index];
+
+    if (!song) return;
+
+    if (song.file.startsWith("http")) {
+        playJamendoSong(song);
+    } else {
+        playSong(song);
+    }
+}
+
+
+function removeFavourite(index) {
+    favourites.splice(index, 1);
+
+    localStorage.setItem("favourites", JSON.stringify(favourites));
+
+    updateFavouritesCount();
+    showFavourites();
+
+    // Refresh the Jamendo song cards
+    displayJamendoSongs();
+}
+
+
 
 document.getElementById("favouritesLink").addEventListener("click", function(event) {
     event.preventDefault();
@@ -418,49 +426,95 @@ document.addEventListener("DOMContentLoaded", function() {
 
 // Play previous song
 previousButton.addEventListener("click", function() {
-    if (currentSongIndex === -1) {
-        alert("Please select a song first!");
+
+    if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
+        let previousIndex =
+            (currentJamendoIndex - 1 + jamendoSongs.length) % jamendoSongs.length;
+
+        playJamendoSongByIndex(previousIndex);
         return;
     }
 
-    let previousIndex = (currentSongIndex - 1 + songs.length) % songs.length;
-    playSong(songs[previousIndex]);
+    if (currentSongIndex !== -1) {
+        let previousIndex =
+            (currentSongIndex - 1 + songs.length) % songs.length;
+
+        playSong(songs[previousIndex]);
+        return;
+    }
+
+    alert("Please select a song first!");
 });
 
 // Play next song
 nextButton.addEventListener("click", function() {
-    if (currentSongIndex === -1) {
-        alert("Please select a song first!");
+
+    if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
+        let nextIndex = (currentJamendoIndex + 1) % jamendoSongs.length;
+        playJamendoSongByIndex(nextIndex);
         return;
     }
 
-    let nextIndex = (currentSongIndex + 1) % songs.length;
-    playSong(songs[nextIndex]);
+    if (currentSongIndex !== -1) {
+        let nextIndex = (currentSongIndex + 1) % songs.length;
+        playSong(songs[nextIndex]);
+        return;
+    }
+
+    alert("Please select a song first!");
 });
 
 // Reset player when a song finishes
 audioPlayer.addEventListener("ended", function() {
-    pauseButton.textContent = "▶ Play";
+
     progressBar.value = 0;
     currentTime.textContent = "0:00";
+
+    if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
+
+        let nextIndex = (currentJamendoIndex + 1) % jamendoSongs.length;
+
+        playJamendoSongByIndex(nextIndex);
+
+    } else if (currentSongIndex !== -1) {
+
+        let nextIndex = (currentSongIndex + 1) % songs.length;
+
+        playSong(songs[nextIndex]);
+
+    } else {
+
+        pauseButton.textContent = "▶ Play";
+
+    }
+
 });
 
-document.getElementById("surpriseButton").addEventListener("click", function() {
-    const randomIndex = Math.floor(Math.random() * songs.length);
-    const randomSong = songs[randomIndex];
+document.getElementById("surpriseButton").addEventListener("click", async function() {
 
-    showRecommendations(randomSong.mood);
+    const moods = Object.keys(jamendoMoodTags);
 
-    setTimeout(function() {
-        playSong(randomSong);
-    }, 500);
+    const randomMood = moods[Math.floor(Math.random() * moods.length)];
+
+    showRecommendations(randomMood);
+
+    await loadJamendoByMood(randomMood);
+
+    if (jamendoSongs.length > 0) {
+        const randomIndex = Math.floor(Math.random() * jamendoSongs.length);
+        playJamendoSongByIndex(randomIndex);
+    }
+
 });
+
 
 
 const JAMENDO_CLIENT_ID = "f882d19b";
 
 // Store songs received from Jamendo
 let jamendoSongs = [];
+let currentJamendoIndex = -1;
+// Search for songs using Jamendo
 
 async function loadJamendoSongs() {
     const url = `https://api.jamendo.com/v3.0/tracks/?client_id=${JAMENDO_CLIENT_ID}&format=json&limit=12&tags=pop&audioformat=mp32`;
@@ -493,7 +547,50 @@ async function loadJamendoSongs() {
     }
 }
 
+
+// Load Jamendo songs based on the selected mood
+async function loadJamendoByMood(mood) {
+    const tags = jamendoMoodTags[mood];
+
+    if (!tags) return;
+
+    const url = `https://api.jamendo.com/v3.0/tracks/?client_id=${JAMENDO_CLIENT_ID}&format=json&limit=12&tags=${encodeURIComponent(tags)}&audioformat=mp32`;
+
+    const container = document.getElementById("jamendoSongContainer");
+
+    container.innerHTML = "<p>Finding music for your mood...</p>";
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Unable to load mood-based songs.");
+        }
+
+        const data = await response.json();
+
+        jamendoSongs = data.results.map(track => ({
+            title: track.name,
+            artist: track.artist_name,
+            file: track.audio,
+            image: track.image,
+            shareurl: track.shareurl,
+            license: track.license_ccurl,
+            duration: track.duration,
+            mood: mood
+        }));
+
+        displayJamendoSongs();
+
+    } catch (error) {
+        console.error("Mood music error:", error);
+        container.innerHTML = "<p>Unable to load songs. Please try again.</p>";
+    }
+}
+
+
 // Display Jamendo songs on the website
+
 function displayJamendoSongs() {
     const container = document.getElementById("jamendoSongContainer");
 
@@ -512,15 +609,28 @@ function displayJamendoSongs() {
             <button class="play-button" onclick="playJamendoSongByIndex(${index})">
                 ▶ Play
             </button>
+
+            <button class="favourite-button ${
+                favourites.some(favourite =>
+                    favourite.title === song.title &&
+                    favourite.artist === song.artist
+                ) ? "active" : ""
+            }"
+                onclick='toggleFavourite(jamendoSongs[${index}]); displayJamendoSongs()'>
+                ♡
+            </button>
         </div>
     `).join("");
 }
+
 
 // Play a Jamendo song by its index
 function playJamendoSongByIndex(index) {
     const song = jamendoSongs[index];
 
-    if (song) {
+   if (song) {
+        currentSongIndex = -1;
+        currentJamendoIndex = index;
         playJamendoSong(song);
     }
 }
@@ -548,3 +658,4 @@ function playJamendoSong(song) {
 
 // Fetch multiple songs when the website loads
 loadJamendoSongs();
+
