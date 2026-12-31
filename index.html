@@ -1,142 +1,201 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Moodify | Music for Every Mood</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <header class="header">
         <nav class="navbar">
-            <a href="index.html" class="logo">Moodify<span>.</span></a>
+
+            <a href="index.html" class="logo">
+                Moodify<span>.</span>
+            </a>
 
             <ul class="nav-links">
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="discover.html">Discover</a></li>
                 <li><a href="favourites.html">Favourites ♡</a></li>
             </ul>
+
         </nav>
     </header>
 
+
     <main>
 
-        <!-- Hero Section -->
-        <section class="hero" id="home">
+        <!-- HERO SECTION -->
+        <section class="hero">
+
             <div class="hero-content">
-                <p class="eyebrow">MUSIC THAT GETS YOU</p>
+
+                <p class="eyebrow">MUSIC THAT UNDERSTANDS YOU</p>
 
                 <h1>
-                    Every mood has<br>
+                    Every mood has
+                    <br>
                     a <span>melody.</span>
                 </h1>
 
                 <p class="hero-description">
-                    Whatever you're feeling, there's a song for it.
-                    Find your sound and let the music speak.
+                    Life comes with different feelings.
+                    Let music accompany every single one.
+                    Find the songs that feel like you.
                 </p>
 
                 <a href="#moods" class="explore-button">
-                    Find Your Mood →
+                    Explore Your Mood <span>→</span>
                 </a>
+
             </div>
+
         </section>
 
-        <!-- Mood Selection -->
+
+        <!-- MOOD SECTION -->
         <section class="mood-section" id="moods">
 
             <div class="section-heading">
+
                 <p class="eyebrow">YOUR FEELINGS, YOUR PLAYLIST</p>
-                <h2>What's your mood today?</h2>
-                <p>Pick a feeling. We'll find the music.</p>
+
+                <h2>How are you feeling today?</h2>
+
+                <p>
+                    Choose your mood and discover music that matches your vibe.
+                </p>
+
             </div>
+
 
             <div class="mood-container">
 
                 <button class="mood-card" data-mood="Happy">
                     <span class="mood-emoji">☀️</span>
                     <h3>Happy</h3>
-                    <p>Feel-good favourites</p>
+                    <p>For the brighter days</p>
                 </button>
 
                 <button class="mood-card" data-mood="Sad">
                     <span class="mood-emoji">🌧️</span>
                     <h3>Sad</h3>
-                    <p>It's okay to feel</p>
+                    <p>For the days you need to feel</p>
                 </button>
 
                 <button class="mood-card" data-mood="Angry">
                     <span class="mood-emoji">⚡</span>
                     <h3>Angry</h3>
-                    <p>Release the energy</p>
+                    <p>Let the music release it</p>
                 </button>
 
                 <button class="mood-card" data-mood="Relaxed">
                     <span class="mood-emoji">🌿</span>
                     <h3>Relaxed</h3>
-                    <p>Take it slow</p>
+                    <p>Slow down and breathe</p>
                 </button>
 
                 <button class="mood-card" data-mood="Romantic">
                     <span class="mood-emoji">💗</span>
                     <h3>Romantic</h3>
-                    <p>Made for two</p>
+                    <p>For the love-filled moments</p>
                 </button>
 
                 <button class="mood-card" data-mood="Motivated">
                     <span class="mood-emoji">🔥</span>
                     <h3>Motivated</h3>
-                    <p>Chase your dreams</p>
+                    <p>For chasing your dreams</p>
                 </button>
 
             </div>
 
+
+            <!-- SURPRISE ME -->
             <div class="surprise-container">
-                <p>Can't decide what you're feeling?</p>
+
+                <p>Not sure what you're in the mood for?</p>
+
                 <button id="surpriseButton" class="surprise-button">
                     🎲 Surprise Me
                 </button>
+
             </div>
 
         </section>
 
     </main>
 
-    <!-- Bottom Music Player -->
+
+    <!-- FIXED BOTTOM MUSIC PLAYER -->
     <div class="music-player" id="musicPlayer">
 
         <div class="player-song-info">
-            <div class="player-art">♫</div>
+
+            <div class="player-art">
+                ♫
+            </div>
+
             <div>
                 <h3 id="playerTitle">No song selected</h3>
                 <p id="playerArtist">Choose a song to begin</p>
             </div>
+
         </div>
 
+
         <audio id="audioPlayer"></audio>
+
 
         <div class="player-main-controls">
 
             <div class="player-controls">
-                <button id="previousButton" class="control-button">⏮</button>
-                <button id="pauseButton" class="play-button" type="button">▶</button>
-                <button id="nextButton" class="control-button">⏭</button>
+
+                <button id="previousButton" class="control-button">
+                    ⏮
+                </button>
+
+                <button id="pauseButton" class="play-button" type="button">
+                    ▶
+                </button>
+
+                <button id="nextButton" class="control-button">
+                    ⏭
+                </button>
+
             </div>
 
+
             <div class="progress-container">
+
                 <span id="currentTime">0:00</span>
-                <input type="range" id="progressBar" value="0" min="0" max="100">
+
+                <input
+                    type="range"
+                    id="progressBar"
+                    value="0"
+                    min="0"
+                    max="100"
+                >
+
                 <span id="duration">0:00</span>
+
             </div>
 
         </div>
 
+
         <div class="volume-container">
+
             <span>🔊</span>
+
             <input
                 type="range"
                 id="volumeControl"
@@ -145,18 +204,31 @@
                 step="0.01"
                 value="1"
             >
+
         </div>
 
     </div>
 
-    <!-- Footer -->
+
+    <!-- FOOTER -->
     <footer class="footer">
+
         <h2>Moodify<span>.</span></h2>
-        <p>Made with ♡ for every mood.</p>
-        <p class="copyright">© 2026 Moodify. All rights reserved.</p>
+
+        <p>Music for every feeling, every moment.</p>
+
+        <p class="copyright">
+            © 2026 Moodify. Made with ♡
+        </p>
+
     </footer>
 
-    <button id="backToTop" class="back-to-top">↑</button>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" class="back-to-top">
+        ↑
+    </button>
+
 
     <script src="script.js"></script>
 

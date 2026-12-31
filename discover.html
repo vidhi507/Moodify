@@ -1,9 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Discover | Moodify</title>
 
     <link rel="stylesheet" href="style.css">
@@ -11,81 +13,187 @@
 
 <body>
 
-    <header>
+    <!-- NAVIGATION -->
+    <header class="header">
         <nav class="navbar">
-            <h1 class="logo">Moodify</h1>
+
+            <a href="index.html" class="logo">
+                Moodify<span>.</span>
+            </a>
 
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="discover.html" class="active">Discover</a></li>
-                <li><a href="favourites.html">❤️ Favourites</a></li>
+                <li><a href="favourites.html">Favourites ♡</a></li>
             </ul>
+
         </nav>
     </header>
 
+
     <main>
-        <section class="recommendation-section">
-    <h2>Discover Music 🎵</h2>
-    <p>Find the perfect soundtrack for your mood.</p>
 
-    <div class="search-container">
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search songs or artists..."
-        >
+        <!-- DISCOVER HERO -->
+        <section class="discover-hero">
+            <div class="recommendation-section"></div>
 
-        <button id="searchButton" class="search-button">
-            🔍 Search
-        </button>
-    </div>
-</section>
+            <div class="discover-heading">
 
-        <section id="discoverMusic" class="discover-section">
-            <div id="jamendoSongContainer" class="song-container"></div>
+                <p class="eyebrow">YOUR NEXT FAVOURITE SONG AWAITS</p>
+
+                <h1>
+                    Discover your
+                    <span>sound.</span>
+                </h1>
+
+                <p>
+                    Explore music, find new favourites
+                    and follow wherever the melody takes you.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search songs or artists..."
+                    autocomplete="off"
+                >
+
+                <button
+                    id="searchButton"
+                    class="search-button"
+                    type="button"
+                >
+                    🔍 Search
+                </button>
+
+            </div>
+
+
         </section>
-    
-    <!-- Music Player -->
-<div class="music-player" id="musicPlayer">
-    <h3 id="playerTitle">No song selected</h3>
-    <p id="playerArtist">Choose a song to begin</p>
 
-    <audio id="audioPlayer"></audio>
 
-    <div class="progress-container">
-        <span id="currentTime">0:00</span>
+        <!-- MUSIC COLLECTION -->
+        <section class="discover-section">
 
-        <input type="range" id="progressBar"
-            value="0" min="0" max="100">
+            <div class="discover-section-heading">
 
-        <span id="duration">0:00</span>
-    </div>
+                <div>
+                    <p class="eyebrow">EXPLORE MUSIC</p>
+                    <h2>Find your next favourite</h2>
+                </div>
 
-    <div class="player-controls">
-        <button id="previousButton" class="control-button">⏮</button>
+            </div>
 
-        <button id="pauseButton" class="play-button" type="button">
-            ▶ Play
-        </button>
 
-        <button id="nextButton" class="control-button">⏭</button>
-    </div>
+            <div
+                id="jamendoSongContainer"
+                class="song-container"
+            ></div>
 
-    <div class="volume-container">
-        <span>🔉</span>
-        <input type="range" id="volumeControl"
-            min="0" max="1" step="0.01" value="1">
-        <span>🔊</span>
-    </div>
-</div>
+        </section>
+
     </main>
 
 
+    <!-- FIXED BOTTOM MUSIC PLAYER -->
+    <div class="music-player" id="musicPlayer">
 
+        <div class="player-song-info">
+
+            <div class="player-art">
+                ♫
+            </div>
+
+            <div>
+                <h3 id="playerTitle">No song selected</h3>
+                <p id="playerArtist">Choose a song to begin</p>
+            </div>
+
+        </div>
+
+
+        <audio id="audioPlayer"></audio>
+
+
+        <div class="player-main-controls">
+
+            <div class="player-controls">
+
+                <button id="previousButton" class="control-button">
+                    ⏮
+                </button>
+
+                <button
+                    id="pauseButton"
+                    class="play-button"
+                    type="button"
+                >
+                    ▶
+                </button>
+
+                <button id="nextButton" class="control-button">
+                    ⏭
+                </button>
+
+            </div>
+
+
+            <div class="progress-container">
+
+                <span id="currentTime">0:00</span>
+
+                <input
+                    type="range"
+                    id="progressBar"
+                    value="0"
+                    min="0"
+                    max="100"
+                >
+
+                <span id="duration">0:00</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="volume-container">
+
+            <span>🔊</span>
+
+            <input
+                type="range"
+                id="volumeControl"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
     <footer class="footer">
-        <p>Made with ❤️ for every mood.</p>
-        <p>© 2026 Moodify. All rights reserved.</p>
+
+        <h2>Moodify<span>.</span></h2>
+
+        <p>Music for every feeling, every moment.</p>
+
+        <p class="copyright">
+            © 2026 Moodify. Made with ♡
+        </p>
+
     </footer>
+
 
     <script src="script.js"></script>
 

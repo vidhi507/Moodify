@@ -1,0 +1,814 @@
+
+/* =====================================
+   MOODIFY — PURPLE DREAM
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --background: #0d0818;
+    --surface: #171027;
+    --surface-light: #211638;
+    --purple: #a879ef;
+    --purple-light: #c9a9ff;
+    --pink: #d5a0ff;
+    --white: #ffffff;
+    --muted: #a99dbd;
+    --border: rgba(190, 145, 255, 0.15);
+    --glow: rgba(168, 121, 239, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 110px;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* NAVIGATION */
+
+.header {
+    width: 100%;
+    padding: 24px 7%;
+    background: rgba(13, 8, 24, 0.8);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span,
+.footer h2 span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--purple-light);
+}
+
+/* COMMON SECTIONS */
+
+main {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: var(--purple-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* HOME HERO */
+
+.hero {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 75% 45%, rgba(112, 55, 175, 0.3), transparent 45%),
+        radial-gradient(ellipse at 15% 90%, rgba(81, 39, 133, 0.18), transparent 45%);
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 7vw, 88px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #c5a0ff, #8d5de0, #e0b4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 440px;
+    margin-bottom: 35px;
+}
+
+.explore-button {
+    display: inline-block;
+    padding: 15px 27px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    background: linear-gradient(120deg, #9562df, #7041b5);
+    box-shadow: 0 8px 30px var(--glow);
+    transition: 0.3s;
+}
+
+.explore-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(168, 121, 239, 0.4);
+}
+
+/* MOOD SELECTION */
+
+.mood-section {
+    padding: 85px 7%;
+}
+
+.mood-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.mood-card {
+    background: linear-gradient(145deg, #211735, #171027);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 25px;
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mood-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple);
+    box-shadow: 0 12px 35px var(--glow);
+}
+
+.mood-emoji {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.mood-card h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.mood-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.surprise-container {
+    text-align: center;
+    margin-top: 55px;
+}
+
+.surprise-container p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.surprise-button {
+    background: transparent;
+    border: 1px solid var(--purple);
+    border-radius: 12px;
+    color: var(--purple-light);
+    padding: 13px 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.surprise-button:hover {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 0 25px var(--glow);
+}
+
+/* BOTTOM MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 95px;
+    padding: 15px 5%;
+    background: rgba(20, 14, 34, 0.96);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    z-index: 200;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.player-song-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.player-art {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #9863df, #372052);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.player-song-info h3 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.player-song-info p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.player-main-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.control-button,
+.play-button {
+    border: none;
+    cursor: pointer;
+    color: white;
+}
+
+.control-button {
+    background: transparent;
+    font-size: 18px;
+}
+
+.play-button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #b58af5, #8050c5);
+    font-size: 15px;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 430px;
+}
+
+.progress-container span {
+    color: var(--muted);
+    font-size: 10px;
+    min-width: 30px;
+}
+
+#progressBar,
+#volumeControl {
+    accent-color: var(--purple);
+    cursor: pointer;
+}
+
+#progressBar {
+    width: 100%;
+}
+
+.volume-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+#volumeControl {
+    width: 100px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 65px 20px 30px;
+    border-top: 1px solid var(--border);
+    background: #100b1d;
+}
+
+.footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.footer .copyright {
+    margin-top: 25px;
+    font-size: 11px;
+}
+
+/* BACK TO TOP */
+
+.back-to-top {
+    position: fixed;
+    bottom: 120px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface-light);
+    color: white;
+    cursor: pointer;
+    z-index: 150;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .header {
+        padding: 20px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 75px 7%;
+    }
+
+    .mood-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .music-player {
+        grid-template-columns: 1fr 1.5fr;
+        padding: 12px 4%;
+        gap: 12px;
+    }
+
+    .volume-container {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 24px;
+    }
+
+    .nav-links {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .mood-section {
+        padding: 65px 5%;
+    }
+
+    .mood-container {
+        gap: 12px;
+    }
+
+    .mood-card {
+        padding: 22px 16px;
+    }
+
+    .music-player {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .player-song-info {
+        display: none;
+    }
+
+    .player-main-controls {
+        gap: 7px;
+    }
+
+    body {
+        padding-bottom: 100px;
+    }
+}
+
+
+/* =====================================
+   DISCOVER PAGE
+===================================== */
+
+.discover-hero {
+    padding: 85px 7% 65px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 20%, rgba(112, 55, 175, 0.28), transparent 65%);
+}
+
+.discover-heading {
+    max-width: 750px;
+    margin: auto;
+}
+
+.discover-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 72px);
+    margin-bottom: 20px;
+}
+
+.discover-heading h1 span {
+    background: linear-gradient(90deg, #c5a0ff, #8d5de0, #e0b4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.discover-heading > p:last-child {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* SEARCH BAR */
+
+.search-container {
+    display: flex;
+    max-width: 600px;
+    margin: 40px auto 0;
+    padding: 7px;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.search-container input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.search-container input::placeholder {
+    color: var(--muted);
+}
+
+.search-button {
+    padding: 13px 22px;
+    background: linear-gradient(120deg, #9562df, #7041b5);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-button:hover {
+    box-shadow: 0 0 20px var(--glow);
+    transform: translateY(-2px);
+}
+
+/* DISCOVER COLLECTION */
+
+.discover-section {
+    padding: 35px 7% 100px;
+}
+
+.discover-section-heading {
+    margin-bottom: 30px;
+}
+
+.discover-section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .discover-hero {
+        padding: 65px 5% 45px;
+    }
+
+    .discover-heading h1 {
+        font-size: 43px;
+    }
+
+    .search-container {
+        gap: 5px;
+    }
+
+    .search-container input {
+        font-size: 12px;
+        padding: 12px 8px;
+    }
+
+    .search-button {
+        padding: 11px 13px;
+        font-size: 12px;
+    }
+
+    .discover-section {
+        padding: 30px 5% 80px;
+    }
+
+}
+
+
+
+/* =====================================
+   PURPLE DREAM - SONG CARDS
+===================================== */
+
+.song-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+}
+
+.song-card {
+    position: relative;
+    min-width: 0;
+    padding: 16px;
+    background: linear-gradient(
+        145deg,
+        #211735,
+        #171027
+    );
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.song-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    box-shadow: 0 12px 35px var(--glow);
+}
+
+.song-card .album-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.song-card h3 {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 18px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* PLAY BUTTON */
+
+.song-card .play-button,
+.song-card .favourite-play-button {
+    width: auto;
+    height: auto;
+    padding: 10px 18px;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #9562df, #7041b5);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.song-card .play-button:hover,
+.song-card .favourite-play-button:hover {
+    box-shadow: 0 0 20px var(--glow);
+    transform: translateY(-2px);
+}
+
+/* FAVOURITE HEART */
+
+.song-card .favourite-button {
+    position: absolute;
+    top: 27px;
+    right: 27px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(13, 8, 24, 0.8);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.song-card .favourite-button:hover,
+.song-card .favourite-button.active {
+    color: #e5a0ff;
+    border-color: var(--purple);
+    background: rgba(112, 55, 175, 0.35);
+}
+
+/* RESPONSIVE SONG GRID */
+
+@media (max-width: 1000px) {
+    .song-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .song-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .song-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Mood Recommendation Heading */
+.recommendation-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.recommendation-section p {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.recommendation-section .mood-description {
+    color: var(--purple-light);
+    font-style: italic;
+}
+
+/* Favourites Page */
+.favourites-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 70px 6% 100px;
+    min-height: 70vh;
+}
+
+.favourites-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.favourites-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--white);
+    margin: 15px 0;
+}
+
+.favourites-heading h1 span {
+    background: linear-gradient(90deg, var(--purple-light), var(--pink));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.favourites-heading p {
+    color: var(--muted);
+    font-size: 1rem;
+}

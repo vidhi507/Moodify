@@ -495,23 +495,7 @@ if (nextButton) {
         alert("Please select a song first!");
     });
 }
-// Play next song
-nextButton.addEventListener("click", function() {
 
-    if (currentJamendoIndex !== -1 && jamendoSongs.length > 0) {
-        let nextIndex = (currentJamendoIndex + 1) % jamendoSongs.length;
-        playJamendoSongByIndex(nextIndex);
-        return;
-    }
-
-    if (currentSongIndex !== -1) {
-        let nextIndex = (currentSongIndex + 1) % songs.length;
-        playSong(songs[nextIndex]);
-        return;
-    }
-
-    alert("Please select a song first!");
-});
 
 // Automatically play the next song when one finishes
 if (audioPlayer) {
